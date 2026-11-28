@@ -29,8 +29,11 @@ jobs:
       - name: 4. Генерация папки Android
         run: flutter create --platforms=android .
 
-      - name: 5. Настройка Android (права и Яндекс Карты)
+      - name: 5. Настройка Android (minSdk 26, права и Яндекс Карты)
         run: |
+          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 26/g' android/app/build.gradle.kts
+          sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 26/g' android/app/build.gradle 2>/dev/null || true
+
           if [ -f "tools/patch_android.sh" ]; then
             chmod +x tools/patch_android.sh
             ./tools/patch_android.sh
