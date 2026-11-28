@@ -42,11 +42,15 @@ jobs:
             sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET"\/>\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"\/>\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"\/>\n    <application/' $MANIFEST
           fi
 
-      - name: 6. Установка зависимостей и автоисправление ошибок const
+      - name: 6. Установка зависимостей и исправление 6 строк с const
         run: |
           flutter pub get
-          dart fix --apply --code=const_with_non_constant_argument
-          dart fix --apply --code=invalid_constant
+          sed -i '185s/const BoxDecoration/BoxDecoration/' lib/main.dart
+          sed -i '348s/const Text/Text/' lib/main.dart
+          sed -i '444s/const Text/Text/' lib/main.dart
+          sed -i '380s/const BoxDecoration/BoxDecoration/' lib/assistant.dart
+          sed -i '79s/const Center/Center/' lib/charts.dart
+          sed -i '39s/const Center/Center/' lib/scene3d.dart
 
       - name: 7. Сборка APK (Release)
         run: flutter build apk --release
