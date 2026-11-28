@@ -42,8 +42,11 @@ jobs:
             sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET"\/>\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"\/>\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"\/>\n    <application/' $MANIFEST
           fi
 
-      - name: 6. Установка зависимостей
-        run: flutter pub get
+      - name: 6. Установка зависимостей и автоисправление ошибок const
+        run: |
+          flutter pub get
+          dart fix --apply --code=const_with_non_constant_argument
+          dart fix --apply --code=invalid_constant
 
       - name: 7. Сборка APK (Release)
         run: flutter build apk --release
